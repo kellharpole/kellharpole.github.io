@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>319H Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root { --bg: #0a0f0c; --panel: #111a14; --line: #1d2a22; --line-2: #2a3b30; --text: #e7ebe4; --muted: #98a89c; --dim: #637368; --copper: #d4924f; --moss: #93c06e; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.5 'JetBrains Mono', ui-monospace, monospace; overflow: hidden; }
+  body { display: grid; place-items: center; padding: 16px; }
+  .wrap { display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap; }
+
+  /* the device: a little green PCB with copper pads, like the real board */
+  #device { position: relative; padding: 22px 22px 18px; border-radius: 16px; outline: none;
+    background: radial-gradient(circle at 30% 20%, #1f5a3a, #143a27 70%); border: 1px solid #2c6a47;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.04), 0 30px 60px -25px rgba(0,0,0,.8); }
+  #device::before, #device::after { content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--copper); background: #0d2418; top: 8px; }
+  #device::before { left: 8px; } #device::after { right: 8px; }
+  .silk { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .14em; color: rgba(231,235,228,.75); margin-bottom: 10px; padding: 0 6px; }
+  .bezel { position: relative; background: #050706; padding: 10px; border-radius: 6px; border: 1px solid #000; }
+  canvas { display: block; width: min(384px, 72vw); aspect-ratio: 128 / 160; image-rendering: pixelated; image-rendering: crisp-edges; background: #000; }
+  #start { position: absolute; inset: 10px; display: grid; place-items: center; background: rgba(5,7,6,.78); cursor: pointer; text-align: center; transition: opacity .25s; }
+  #start.gone { opacity: 0; pointer-events: none; }
+  #start b { display: block; font-weight: 500; font-size: 15px; color: var(--copper); margin-bottom: 6px; letter-spacing: .06em; }
+  #start span { color: var(--muted); font-size: 11.5px; }
+  .leds { display: flex; gap: 14px; justify-content: center; margin-top: 14px; }
+  .led { width: 12px; height: 12px; border-radius: 50%; opacity: .22; transition: opacity .08s, box-shadow .08s; }
+  .led.on { opacity: 1; }
+  #led-g { background: #4ade80; } #led-g.on { box-shadow: 0 0 12px 2px #4ade80; }
+  #led-y { background: #facc15; } #led-y.on { box-shadow: 0 0 12px 2px #facc15; }
+  #led-r { background: #f87171; } #led-r.on { box-shadow: 0 0 12px 2px #f87171; }
+
+  .side { display: flex; flex-direction: column; gap: 18px; width: 250px; }
+  .pad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(3, 56px); gap: 6px; justify-content: center; }
+  .pad button { border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--muted); font: 500 18px/1 'JetBrains Mono', monospace; cursor: pointer; touch-action: none; user-select: none; transition: background .1s, color .1s, border-color .1s; }
+  .pad button:hover { border-color: var(--copper); color: var(--text); }
+  .pad button.on { background: var(--copper); color: #1a0f05; border-color: var(--copper); }
+  .pad [data-k="up"] { grid-area: 1 / 2; } .pad [data-k="left"] { grid-area: 2 / 1; } .pad [data-k="right"] { grid-area: 2 / 3; } .pad [data-k="down"] { grid-area: 3 / 2; }
+  .pad i { grid-area: 2 / 2; border-radius: 50%; margin: 14px; border: 2px solid var(--copper); opacity: .5; }
+  .help { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 14px 16px; color: var(--muted); font-size: 12px; }
+  .help div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .help div:last-child { border-bottom: 0; }
+  .help kbd { color: var(--text); font: inherit; }
+  .row { display: flex; gap: 8px; }
+  .row button { flex: 1; padding: 9px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); font: 500 11.5px 'JetBrains Mono', monospace; cursor: pointer; }
+  .row button:hover { border-color: var(--copper); color: var(--text); }
+  @media (max-width: 720px) { .wrap { gap: 18px; } .side { width: min(384px, 90vw); } .help { display: none; } canvas { width: min(300px, 70vw); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="device" tabindex="0" aria-label="Game screen">
+    <div class="silk"><span>ECE 319H · LAB 9</span><span>MSPM0G3507</span></div>
+    <div class="bezel">
+      <canvas id="lcd" width="128" height="160"></canvas>
+      <div id="start"><div><b>▶ Click to play</b><span>arrow keys or WASD</span></div></div>
+    </div>
+    <div class="leds" aria-label="Party LEDs"><i class="led" id="led-g" title="Thornip captured"></i><i class="led" id="led-y" title="Carapax captured"></i><i class="led" id="led-r" title="Bloomit captured"></i></div>
+  </div>
+  <div class="side">
+    <div class="pad" aria-label="D-pad">
+      <button data-k="up" aria-label="Up">▲</button><button data-k="left" aria-label="Left">◀</button><i></i><button data-k="right" aria-label="Right">▶</button><button data-k="down" aria-label="Down">▼</button>
+    </div>
+    <div class="help">
+      <div><span>Move</span><kbd>← ↑ → ↓</kbd></div>
+      <div><span>Pick language / attack</span><kbd>← →</kbd></div>
+      <div><span>Start · confirm · attack</span><kbd>↑</kbd></div>
+      <div><span>Capture creatures</span><kbd>LEDs light up</kbd></div>
+    </div>
+    <div class="row"><button id="mute">sound: on</button><button id="reset">reset</button></div>
+  </div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

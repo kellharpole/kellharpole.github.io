@@ -1,0 +1,51 @@
+{
+  "name": "Kell Harpole",
+  "role": "Electrical & Computer Engineering · UT Austin",
+  "location": "Austin, TX",
+  "email": "kell.harpole@utexas.edu",
+  "github": "https://github.com/kellharpole",
+  "linkedin": "https://www.linkedin.com/in/kharpole",
+  "resume": "assets/resume.pdf?v=16cc311d3683",
+  "resumePreviewMargins": { "left": 17, "top": 13, "right": 8, "bottom": 10 },
+  "headline": "Hi, I'm Kell. I'm an electrical and computer engineering student at UT Austin.",
+  "intro": "I'm interested in **embedded systems, electronics, and robotics**, especially where hardware and software come together to interact with the physical world. I draw a lot of inspiration from nature, and I think some of the most interesting engineering comes from understanding how natural systems work and applying those ideas to new designs.\n\nOutside of class, I build hardware and firmware for **Longhorn Racing Solar** and UT's **Nuclear & Applied Robotics Group**. I love designing things from the ground up, and working through hard technical problems that haven’t been solved, and seeing my project turn into something that actually works.",
+  "readout": [
+    [
+      "studying",
+      "ECE Honors · UT Austin '28"
+    ],
+    [
+      "building",
+      "Vehicle Control Unit · LHR Solar\nLow Voltage Carrier · LHR Solar"
+    ],
+    [
+      "research",
+      "PCB Design & Firmware · UT NRG"
+    ],
+    [
+      "previously",
+      "Commercial Intern · Alpha Generation"
+    ]
+  ],
+  "groups": [
+    {
+      "id": "lhr",
+      "short": "LHR",
+      "name": "Longhorn Racing Solar",
+      "blurb": "UT Austin's solar car team"
+    },
+    {
+      "id": "nrg",
+      "short": "NRG",
+      "name": "Nuclear & Applied Robotics Group",
+      "blurb": "UT Austin robotics research lab"
+    },
+    {
+      "id": "class",
+      "short": "ECE",
+      "name": "Class Projects",
+      "blurb": "Builds from UT ECE coursework"
+    }
+  ],
+  "ideas": []
+}

@@ -1,0 +1,1197 @@
+{
+  "projects": [
+    {
+      "slug": "vehicle-control-unit",
+      "group": "lhr",
+      "category": "professional",
+      "title": "Vehicle Control Unit (VCU)",
+      "blurb": "STM32 firmware, CAN diagnostics, and benchtop motor-control bring-up for Longhorn Racing Solar.",
+      "status": "Bench tested",
+      "cardStatus": "In progress",
+      "year": "2026–Present",
+      "tags": [
+        "C",
+        "STM32",
+        "CAN",
+        "USB"
+      ],
+      "thumb": "projects/vehicle-control-unit/media/bench-board.jpg",
+      "summary": "The Vehicle Control Unit is responsible for translating driver inputs into motor commands, managing cooling fans, and coordinating communication between the motor controller, Battery Management System, dashboard, and pedal control board. It uses an STM32G473 microcontroller and communicates with the motor controller and other subsystems over CAN.\n\nMy work focuses on developing the embedded firmware for the VCU, including bringing up CAN communication, processing motor controller feedback, and sending velocity and current commands to control the motor.",
+      "specs": [
+        [
+          "Microcontroller",
+          "STM32G473"
+        ],
+        [
+          "Motor controller",
+          "Prohelion WaveSculptor 22"
+        ],
+        [
+          "Communication",
+          "CAN, USB"
+        ]
+      ],
+      "story": [
+        {
+          "id": "bench-test",
+          "label": "Bench testing",
+          "short": "CAN bus",
+          "title": "CAN Communication",
+          "lede": "I first tested the VCU by sending and receiving an eight-byte payload.",
+          "blocks": [
+            {
+              "type": "pair",
+              "figures": [
+                {
+                  "type": "figure",
+                  "src": "projects/vehicle-control-unit/media/pcan-traffic.png",
+                  "alt": "PCAN-View capture showing CAN ID 0x321, an eight-byte payload, and a 499.9 ms interval",
+                  "caption": "**Bus traffic.** In a separate capture, PCAN-View recorded 191 frames on ID 0x321 at roughly 500 ms intervals.",
+                  "ratio": "2 / 1",
+                  "fit": "contain",
+                  "zoom": true
+                },
+                {
+                  "type": "figure",
+                  "src": "projects/vehicle-control-unit/media/stm32-can-receive.png",
+                  "alt": "Minicom terminal showing repeated CAN ID 0x321 and eight payload bytes received by the STM32",
+                  "caption": "**STM32 receive.** Minicom shows the firmware logging CAN ID 0x321 and its eight-byte test payload over USB.",
+                  "ratio": "2 / 1",
+                  "fit": "contain",
+                  "zoom": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "prohelion",
+          "label": "Motor controller",
+          "short": "Prohelion",
+          "title": "Motor Controller Communication",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "I connected the Prohelion WaveSculptor 22 and wrote firmware to decode the identification and status messages sent by the motor controller."
+            },
+            {
+              "type": "figure",
+              "src": "projects/vehicle-control-unit/media/wavesculptor-identification.png",
+              "alt": "VS Code terminal running minicom, with decoded CAN ID 0x420, Prohelion ID, and controller serial number",
+              "caption": "**Controller identification.** Minicom in VS Code shows the decoded Prohelion ID and serial number from CAN frame 0x420.",
+              "ratio": "1627 / 822",
+              "fit": "contain",
+              "zoom": true
+            }
+          ]
+        },
+        {
+          "id": "motor-test",
+          "label": "Motor bring-up",
+          "short": "Motor test",
+          "title": "Motor Control and Testing",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "After implementing velocity and current commands, we achieved initial motor movement on the bench. The WaveSculptor or the older motor still requires further tuning. We are waiting on a new motor controller for the next round of testing."
+            },
+            {
+              "type": "video",
+              "src": "projects/vehicle-control-unit/media/motor-bench.mp4",
+              "title": "WaveSculptor motor test rig",
+              "caption": "Bench footage of the WaveSculptor motor test rig."
+            }
+          ]
+        },
+        {
+          "id": "hardware",
+          "label": "Hardware",
+          "short": "Schematic",
+          "title": "Hardware Architecture",
+          "blocks": [
+            {
+              "type": "split",
+              "title": "The assembled VCU",
+              "figure": {
+                "type": "figure",
+                "src": "projects/vehicle-control-unit/media/bench-board.jpg",
+                "alt": "Assembled VCU prototype connected to bench power and probes",
+                "caption": "Assembled VCU during bench bring-up.",
+                "fit": "contain",
+                "zoom": true
+              },
+              "body": "The VCU hardware was designed by Sathvik Yechuri and the Longhorn Racing Solar Vehicle Controls team."
+            },
+            {
+              "type": "figure",
+              "src": "projects/vehicle-control-unit/media/vcu-architecture.png",
+              "alt": "VCU architecture diagram showing the STM32, connections to the car CAN network and motor controller, and outputs to the motor and motor cooling fans",
+              "caption": "VCU system architecture.",
+              "ratio": "1466/488",
+              "fit": "contain",
+              "zoom": true,
+              "light": true
+            },
+            {
+              "type": "text",
+              "body": "For Rev B, we plan to combine the fan board and VCU on a single board."
+            },
+            {
+              "type": "figure",
+              "src": "projects/vehicle-control-unit/media/top-level-schematic.svg",
+              "alt": "Uncropped top-level KiCad schematic showing VCU power, MCU, communications, and peripheral blocks",
+              "ratio": "210.0072 / 148.0058",
+              "fit": "contain",
+              "zoom": true,
+              "light": true
+            }
+          ]
+        }
+      ],
+      "models": [
+        {
+          "name": "VCU board",
+          "path": "projects/vehicle-control-unit/cad/vehicle-control-unit-hd.glb"
+        }
+      ],
+      "downloads": [
+        {
+          "name": "VCU board (.step)",
+          "path": "projects/vehicle-control-unit/cad/vehicle-control-unit.step"
+        }
+      ]
+    },
+    {
+      "slug": "solar-array",
+      "group": "lhr",
+      "category": "professional",
+      "title": "2026 FSGP In-House Solar Array",
+      "blurb": "Development and in-house manufacturing of a 297-cell solar array for Longhorn Racing Solar's 2026 competition vehicle.",
+      "status": "Raced",
+      "year": "2026",
+      "thumb": "projects/solar-array/media/thumb.webp",
+      "tags": [
+        "Photovoltaics",
+        "Electrical testing",
+        "Manufacturing process development"
+      ],
+      "github": "",
+      "hero": {
+        "src": "projects/solar-array/media/01_hero_finished_array.webp",
+        "alt": "Wide side view of the 2026 solar car High Noon showing the completed solar array",
+        "caption": "High Noon · Summer 2026"
+      },
+      "stats": [
+        [
+          "297",
+          "cells",
+          "Maxeon Gen 3"
+        ],
+        [
+          "3",
+          "× 99",
+          "subarrays, one MPPT each"
+        ],
+        [
+          "~2",
+          "months",
+          "to build, down from ~1 year"
+        ],
+        [
+          "183",
+          "mi",
+          "raced at FSGP 2026"
+        ]
+      ],
+      "summary": "Partway through the 2026 season, we learned that Maxeon, which had planned to donate Gen 7 solar cells to our team, had gone bankrupt. We had to spend an extra $5,000 on Gen 3 replacements, which arrived in March, leaving us two months to complete a manufacturing process that historically took the team a year.\n\n",
+      "highlights": [],
+      "specTitle": "System Specifications",
+      "hideSpecExtras": true,
+      "staticSpecs": true,
+      "specs": [
+        [
+          "Vehicle",
+          "High Noon"
+        ],
+        [
+          "Solar cells",
+          "Maxeon Gen 3, 125 mm"
+        ],
+        [
+          "Cell configuration",
+          "297 cells"
+        ],
+        [
+          "Module configurations",
+          "3×2 and 3×1"
+        ],
+        [
+          "MPPTs",
+          "3 × TPEE SEC-B175-7A"
+        ],
+        [
+          "Laminate",
+          "FEP / EVA / Cell / PET"
+        ]
+      ],
+      "downloads": [
+        {
+          "name": "Six-cell module engineering drawing",
+          "path": "projects/solar-array/cad/3x2_six_cell_module_original.pdf"
+        }
+      ],
+      "code": [],
+      "media": [],
+      "story": [
+        {
+          "id": "architecture",
+          "label": "Architecture",
+          "short": "Architecture",
+          "title": "Electrical Architecture",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "The array consists of three independent strings of 99 series-connected Maxeon Gen 3 cells, each connected to a maximum power point tracker (MPPT). Because the car's body is curved, different sections of the array receive different amounts of sunlight throughout the competition. Dividing the array allows each MPPT to optimize its respective subarray independently, reducing the impact of partial shading."
+            },
+            {
+              "type": "diagram",
+              "name": "architecture"
+            },
+            {
+              "type": "split",
+              "figure": {
+                "src": "projects/solar-array/media/10_layout_2026_subarrays.webp",
+                "alt": "2026 top-shell layout with modules outlined in blue, red, and green around the canopy cutout",
+                "caption": "The larger boxes are 3x2 modules and the smaller ones are 3x1",
+                "fit": "contain",
+                "light": true,
+                "zoom": true
+              },
+              "callout": {
+                "label": "Manufacturer Specification",
+                "title": "Maximum Power Point Trackers",
+                "body": "The system uses three commercial TPEE SEC-B175-7A converters to transfer power from the array to the vehicle's high-voltage electrical system.",
+                "facts": [
+                  [
+                    "Maximum input current",
+                    "7 A"
+                  ],
+                  [
+                    "Output voltage range",
+                    "30–175 V"
+                  ],
+                  [
+                    "Peak conversion efficiency",
+                    "99.4%"
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "module",
+          "label": "Module",
+          "short": "Module",
+          "title": "Module Design and Manufacturing",
+          "blocks": [
+            {
+              "type": "split",
+              "reverse": true,
+              "figure": {
+                "src": "projects/solar-array/media/05_soldered_interconnects_backside.webp",
+                "alt": "Backside of a six-cell solar module showing metal interconnects at the cell corners, amber Kapton tape, and nickel strip leads along the edges",
+                "caption": "Soldered module before lamination"
+              },
+              "title": "Module Design",
+              "body": "The Maxeon Gen 3 cells have both electrical contacts on their backside, allowing all interconnections to be made behind the cells.",
+              "points": [
+                "**Dogbone interconnects:** Connect adjacent cells in series.",
+                "**Kapton tape:** Insulates exposed connections and secures interconnects.",
+                "**Nickel strips:** Provide electrical connections between modules.",
+                "**Bypass diodes:** Allow string current to bypass shaded modules."
+              ]
+            },
+            {
+              "type": "drawing",
+              "label": "Team drawing · 2026",
+              "title": "3x2 Module Drawing",
+              "preview": "projects/solar-array/cad/3x2_six_cell_module_preview.webp",
+              "pdf": "projects/solar-array/cad/3x2_six_cell_module_original.pdf",
+              "alt": "Dimensioned drawing of a six-cell module, bottom view, showing cell positive and negative pads, connector tabs and bypass diode",
+              "facts": [
+                [
+                  "Module dimensions",
+                  "377 × 251 mm"
+                ],
+                [
+                  "Cell dimensions",
+                  "125 × 125 mm"
+                ],
+                [
+                  "Cell spacing",
+                  "1 mm"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lamination",
+          "label": "Lamination",
+          "short": "Lamination",
+          "title": "Lamination Development",
+          "blocks": [
+            {
+              "type": "diagram",
+              "name": "stackup"
+            },
+            {
+              "type": "text",
+              "body": "We laminated the modules using a vacuum bag assembled in-house. One of our first improvements was adding breather fabric to distribute the vacuum evenly across the module and remove trapped air. We found that excessive vacuum pressure could crack the cells, while uneven pressure caused wrinkling and incomplete EVA encapsulation. Our improved process involved preheating the oven to 50°C, ramping to 165°C for one hour, and allowing the module to cool under vacuum to prevent deformation and wrinkling. We also found that the quality of the EVA significantly affected how evenly it melted and encapsulated the cells."
+            },
+            {
+              "type": "pair",
+              "figures": [
+                {
+                  "src": "projects/solar-array/media/08_early_lamination_surface.webp",
+                  "alt": "Three early lamination test coupons labeled A, B, and C; A and B have rippled, textured surfaces while C is flatter",
+                  "caption": "Initial lamination trials",
+                  "tag": "Initial trials"
+                },
+                {
+                  "src": "projects/solar-array/media/09_improved_lamination_samples.webp",
+                  "alt": "Later laminated six-cell modules with smooth, glossy surfaces on a workshop bench",
+                  "caption": "Improved production modules",
+                  "tag": "Production modules"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "body": "Later samples showed more consistent encapsulation and a smoother surface finish, allowing us to move into full module production. However, the finished modules were still more reflective than desired. This season, we are experimenting with alternative materials and encapsulation techniques to achieve a more matte, less reflective surface without compromising durability or light transmission."
+            }
+          ]
+        },
+        {
+          "id": "testing",
+          "label": "Testing",
+          "short": "Testing",
+          "title": "Electrical Testing",
+          "lede": "Each module was checked with a FLIR PV48, which sweeps the module's IV curve.",
+          "blocks": [
+            {
+              "type": "pair",
+              "figures": [
+                {
+                  "src": "projects/solar-array/media/06_six_cell_test_module.webp",
+                  "alt": "Six-cell laminated photovoltaic module lying in the sun with green measurement clip leads attached"
+                },
+                {
+                  "src": "projects/solar-array/media/07_flir_pv48_module_measurement.webp",
+                  "alt": "FLIR PV48 screen showing Pmax 18.450 W, Vmax 3.690 V, Imax 5.000 A, Voc 4.038 V, Isc 5.373 A, Temp 27.4 °C",
+                  "tag": "Example module"
+                }
+              ]
+            },
+            {
+              "type": "stats",
+              "items": [
+                [
+                  "18.45",
+                  "W",
+                  "Maximum power (Pmax)"
+                ],
+                [
+                  "3.690",
+                  "V",
+                  "Maximum power voltage (Vmp)"
+                ],
+                [
+                  "5.000",
+                  "A",
+                  "Maximum power current (Imp)"
+                ],
+                [
+                  "4.038",
+                  "V",
+                  "Open-circuit voltage (Voc)"
+                ],
+                [
+                  "5.373",
+                  "A",
+                  "Short-circuit current (Isc)"
+                ],
+                [
+                  "85.0",
+                  "%",
+                  "Fill factor"
+                ]
+              ]
+            },
+            {
+              "type": "diagram",
+              "name": "ivcurve"
+            },
+            {
+              "type": "callout",
+              "tone": "moss",
+              "label": "Analysis",
+              "body": "The measured maximum power point voltage corresponds to approximately 0.615 V per cell, which closely matches the Maxeon Gen 3 datasheet range of 0.616–0.626 V.\n\nWe weren’t able to record irradiance during this test, limiting our ability to accurately determine module efficiency or compare performance against standard test conditions. We are currently developing a test bench with controlled irradiance and temperature measurements to better quantify manufacturing losses to consistently compare module performance."
+            }
+          ]
+        },
+        {
+          "id": "result",
+          "label": "Results",
+          "short": "Results",
+          "title": "Results",
+          "blocks": [
+            {
+              "type": "pair",
+              "figures": [
+                {
+                  "src": "projects/solar-array/media/02_completed_array_length.webp",
+                  "alt": "Lengthwise view over the installed solar array toward the canopy",
+                  "caption": "Completed array on High Noon"
+                },
+                {
+                  "src": "projects/solar-array/media/03_array_on_shell.webp",
+                  "alt": "Angled workshop view of array modules fitted around the car's canopy on the curved top shell",
+                  "caption": "Completed array around the canopy"
+                }
+              ]
+            },
+            {
+              "type": "stats",
+              "items": [
+                [
+                  "183",
+                  "miles",
+                  "driven"
+                ],
+                [
+                  "59",
+                  "laps",
+                  "completed"
+                ],
+                [
+                  "18th",
+                  "of 47",
+                  "entrants"
+                ]
+              ]
+            },
+            {
+              "type": "text",
+              "body": "Because the array was integrated so late in the season, we had limited time to test the MPPTs and validate the wiring harness before competition. We raced without solar power on the first day and began using the MPPTs on the second and third days. Wiring harness issues remained a significant challenge, limiting the amount of power we could extract from the array.\n\nUsing competition telemetry and historical satellite irradiance data, I estimated that the array produced approximately 42% of its theoretical available power across the final two days, averaging 59% on the second day and 32% on the third."
+            },
+            {
+              "type": "diagram",
+              "name": "mppt",
+              "caption": "Five-minute competition telemetry · July 21–23, 2026. The satellite model shows expected input for one 99-cell string. Blank power readings are drawn at zero, as in the Excel chart, and marked — in the readout. Conversion efficiency uses output power ÷ input power, with apparent readings above 100% shown at their recorded values. Red ticks mark recorded tracker faults."
+            },
+            {
+              "type": "text",
+              "body": "For me this was the first system wide project I’ve ever worked on and was a large responsibility my freshmen year. I was proud that everyone's project on the team was able to be powered by a full solar array and I look forward to the continued improvements we’re going to make in the 2027 season."
+            },
+            {
+              "type": "cards",
+              "items": [
+                {
+                  "k": "01",
+                  "title": "Wire harnessing",
+                  "body": "Improve harness design, routing, and connection reliability to simplify array integration and troubleshooting."
+                },
+                {
+                  "k": "02",
+                  "title": "MPPT integration",
+                  "body": "Test complete subarrays with their respective MPPTs before vehicle integration to identify electrical and power tracking issues earlier."
+                },
+                {
+                  "k": "03",
+                  "title": "Storage and handling",
+                  "body": "Develop dedicated storage fixtures to reduce the risk of cell and module damage during manufacturing and transportation."
+                },
+                {
+                  "k": "04",
+                  "title": "Durability",
+                  "body": "Evaluate peel strength, delamination, module flexibility, and long-term environmental exposure."
+                },
+                {
+                  "k": "05",
+                  "title": "Performance characterization",
+                  "body": "Develop a controlled-irradiance test bench to quantify manufacturing losses, measure module efficiency, and compare different cell generations and encapsulation materials."
+                }
+              ],
+              "title": "Future Improvements"
+            }
+          ]
+        },
+        {
+          "id": "resources",
+          "label": "Resources",
+          "short": "Resources",
+          "title": "Technical Resources",
+          "blocks": [
+            {
+              "type": "links",
+              "items": [
+                {
+                  "name": "Maxeon Gen 3 cell datasheet",
+                  "url": "https://oceanplanetenergy.com/wp-content/uploads/2023/11/Maxeon_3_Solar_Cell_ds_en_a4_166_519452E-final.pdf"
+                },
+                {
+                  "name": "TPEE SEC-B175-7A datasheet",
+                  "url": "https://www.tpee.nl/wp-content/uploads/2026/07/SEC-B175-7A-Datasheet-rev6.pdf"
+                },
+                {
+                  "name": "TPEE SEC-B175-7A product page",
+                  "url": "https://www.tpee.nl/product/sec-b175-7a/"
+                },
+                {
+                  "name": "Six-cell module engineering drawing",
+                  "url": "projects/solar-array/cad/3x2_six_cell_module_original.pdf"
+                },
+                {
+                  "name": "2026 array layout",
+                  "url": "projects/solar-array/media/10_layout_2026_subarrays.webp"
+                },
+                {
+                  "name": "Longhorn Racing Solar",
+                  "url": "https://www.longhornracing.org/solar"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "power-generation-blackbody",
+      "group": "lhr",
+      "category": "professional",
+      "title": "Solar Array Sensor Board",
+      "breadcrumb": "Solar Array Sensor Board",
+      "blurb": "STM32 sensor boards that measure irradiance and temperature across the solar array and report them over CAN.",
+      "status": "Built",
+      "year": "2025–26",
+      "tags": [
+        "KiCad",
+        "STM32",
+        "C",
+        "I2C",
+        "CAN"
+      ],
+      "github": "",
+      "summary": "The Solar Array Sensor Board system uses three STM32-based boards to measure solar array irradiance and temperature and transmit the data over CAN for vehicle telemetry and performance analysis.\n\nSmall breakout boards mounted between solar modules on the top shell measure irradiance and white light intensity, while thermocouples laminated directly into the modules measure cell temperature. These measurements help us estimate how much power the solar array should be producing under different conditions and identify when modules are underperforming.",
+      "specs": [
+        [
+          "MCU",
+          "STM32L431"
+        ],
+        [
+          "Irradiance sensor",
+          "TSL25911FN"
+        ],
+        [
+          "Temperature sensor",
+          "Adafruit K-Type Thermocouple"
+        ],
+        [
+          "Communication",
+          "I2C and CAN"
+        ]
+      ],
+      "models": [
+        {
+          "name": "Main Sensor Board",
+          "path": "projects/power-generation-blackbody/cad/blackbody-a-hd.glb"
+        },
+        {
+          "name": "Breakout Sensor Board",
+          "path": "projects/power-generation-blackbody/cad/sensor-breakout-hd.glb"
+        }
+      ],
+      "downloads": [
+        {
+          "name": "Main sensor board · STEP",
+          "path": "projects/power-generation-blackbody/cad/blackbody-a.step"
+        },
+        {
+          "name": "Sensor board · STEP",
+          "path": "projects/power-generation-blackbody/cad/sensor-breakout.step"
+        }
+      ],
+      "media": [],
+      "thumb": "projects/power-generation-blackbody/media/thumb.webp",
+      "story": [
+        {
+          "id": "electrical-architecture",
+          "label": "Hardware",
+          "short": "Hardware",
+          "title": "Electrical Architecture",
+          "blocks": [
+            {
+              "type": "text",
+              "title": "Main Solar Array Sensor Board",
+              "body": "The main board interfaces with both sensors, processes their measurements using an STM32 microcontroller, and transmits the data onto the vehicle's CAN bus."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-generation-blackbody/media/blackbody-schematic.svg",
+              "alt": "Main solar array sensor board schematic with thermocouple amplifier, power supplies, STM32, debug header and CAN transceiver",
+              "caption": "Main solar array sensor board schematic.",
+              "ratio": "297/210",
+              "fit": "contain",
+              "light": true,
+              "zoom": true
+            },
+            {
+              "type": "cards",
+              "items": [
+                {
+                  "title": "Thermocouple Interface",
+                  "body": "We use the MCP9600 to convert the voltage across the thermocouple into a temperature reading. The circuit includes filtering to reduce electrical noise, and the STM32 reads the temperature over I2C."
+                },
+                {
+                  "title": "Irradiance Interface",
+                  "body": "The TSL25911FN irradiance sensor sits on a breakout board that connects to the main PCB over I2C. Separating the sensor from the main electronics minimizes the amount of space occupied on the solar array."
+                },
+                {
+                  "title": "Microcontroller and CAN",
+                  "body": "The STM32 handles sensor initialization, register configuration, measurement acquisition, and CAN communication. The collected measurements are transmitted to the vehicle's telemetry system."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "title": "Irradiance Sensor Breakout Board",
+              "body": "The breakout board contains a TSL25911FN light sensor and is positioned between solar modules on the top shell. Its small footprint allows the sensor to measure sunlight without occupying a significant amount of the available array area."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-generation-blackbody/media/irradiance-breakout-schematic.png",
+              "alt": "Irradiance breakout schematic showing the TSL25911FN light sensor, supply bypass capacitor and I2C connector",
+              "caption": "Irradiance breakout schematic.",
+              "ratio": "1427/716",
+              "fit": "contain",
+              "light": true,
+              "zoom": true
+            }
+          ]
+        },
+        {
+          "id": "blackbody-firmware",
+          "label": "Firmware",
+          "title": "Firmware",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "The Solar Array Sensor Board firmware was written in embedded C using STM32Cube HAL. I developed and tested communication with the irradiance sensor and thermocouple interface, including register access, sensor configuration, data acquisition, and CAN telemetry."
+            },
+            {
+              "type": "text",
+              "title": "Irradiance Firmware",
+              "body": "The TSL25911FN provides two measurement channels. Channel 0 measures broadband visible and infrared light, and channel 1 measures primarily infrared light. These measurements are processed to estimate irradiance and visible light intensity. Sensor gain and integration time must be configured appropriately to prevent saturation under direct sunlight."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-generation-blackbody/media/i2c-irradiance.png",
+              "ratio": "1288/360",
+              "fit": "contain",
+              "zoom": true,
+              "alt": "Logic analyzer I2C decode: Write 0x29 + ACK, 0xB2 + ACK, then Read 0x29 + ACK, 0x50 + NAK",
+              "caption": "**Irradiance sensor (0x29).** Sending command byte 0xB2 reads the device ID register (0x12). The sensor returns 0x50, matching the expected device ID and confirming successful I2C communication."
+            },
+            {
+              "type": "text",
+              "title": "Temperature Measurement",
+              "body": "The STM32 reads the temperature register on the MCP9600 over I2C. The firmware converts the register value into degrees Celsius before transmitting it over CAN."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-generation-blackbody/media/i2c-thermocouple.png",
+              "ratio": "1554/780",
+              "fit": "contain",
+              "zoom": true,
+              "alt": "Logic analyzer I2C decode: Write 0x66, 0x00 + ACK, then Read 0x66, 0x01 + ACK, 0xDE + NAK",
+              "caption": "**Thermocouple (0x66).** Reading temperature register 0x00 returned **0x01DE**. At 0.0625 °C per count, that gives **29.875 °C**."
+            },
+            {
+              "type": "text",
+              "title": "CAN Firmware",
+              "body": "The transmit task reads the sensor queues and packs the white-light, infrared, and thermocouple readings into a standard six-byte CAN frame. The firmware history records a working loopback test (61eacb8), followed by a revision configured for normal operation on the vehicle bus (a7b7426)."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-generation-blackbody/media/can-capture.png",
+              "alt": "Logic analyzer trace decoding CAN identifier 0x600, six data bytes 00 17 00 0A 01 6B, and CRC 0x4800",
+              "caption": "**Captured CAN frame (0x600).** The logic analyzer decoded six data bytes: 00 17 00 0A 01 6B.",
+              "ratio": "1718/560",
+              "fit": "contain",
+              "zoom": true
+            }
+          ]
+        },
+        {
+          "id": "final-assembly",
+          "label": "Assembly",
+          "title": "Final Assembly",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "Three solar array sensor boards were prepared for the 2026 Formula Sun Grand Prix, with firmware and individual CAN IDs configured before competition."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-generation-blackbody/media/blackbody-finalized.webp",
+              "alt": "Assembled solar array sensor board with its irradiance breakout and wiring connected",
+              "caption": "Assembled solar array sensor board and irradiance breakout.",
+              "ratio": "4/3",
+              "fit": "contain",
+              "zoom": true
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-generation-blackbody/media/serial-sensor-readings.png",
+              "alt": "PuTTY serial output showing white-light and infrared irradiance, temperature near 26.4 °C, and raw sensor channel counts",
+              "caption": "Serial output showing white-light and infrared irradiance, thermocouple temperature, and raw sensor channel counts.",
+              "ratio": "712/778",
+              "fit": "contain",
+              "zoom": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "power-protection",
+      "group": "lhr",
+      "category": "professional",
+      "title": "Power Protection Design Block",
+      "blurb": "A reusable 12 V protection circuit for Longhorn Racing Solar's PCBs, with a controlled startup ramp that limits inrush current.",
+      "status": "Bench tested",
+      "year": "2026",
+      "tags": ["KiCad", "PSpice", "Power Electronics", "Bench Testing"],
+      "thumb": "projects/power-protection/media/schematic.png",
+      "summary": "The Power Protection Design Block is a standardized circuit integrated into Longhorn Racing Solar's PCBs to protect against reverse polarity, overvoltage, undervoltage, and excessive inrush current during startup.\n\nLast season, the vehicle drew approximately 200–250 W during startup. Through circuit design, PSpice simulations, bench testing, and optimization of bulk capacitance across the vehicle, we are targeting a reduction in peak startup power to approximately 30 W.",
+      "specTitle": "Specifications",
+      "specs": [
+        ["Protection Controller", "LM74502"],
+        ["MOSFET", "PSMN012-100YS"],
+        ["Typical Board Inrush", "~200 mA"]
+      ],
+      "story": [
+        {
+          "id": "schematic",
+          "label": "Design",
+          "title": "Circuit Design",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "I designed the protection block for the car's nominal 12 V supply. The LM74502 drives two back-to-back N-channel MOSFETs. An RC network at their gates slows turn-on and limits the startup current drawn as the board's capacitors charge."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-protection/media/schematic.png",
+              "alt": "KiCad schematic showing the LM74502, back-to-back MOSFETs, gate RC network, and voltage-sense dividers",
+              "caption": "12 V KiCad design showing the back-to-back MOSFETs, gate RC network, and voltage-sense dividers.",
+              "fit": "contain",
+              "light": true,
+              "zoom": true
+            }
+          ]
+        },
+        {
+          "id": "simulation",
+          "label": "Simulation",
+          "title": "Simulation",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "**Typical board startup.** With approximately 15 µF of capacitance, the simulated peak inrush current is around 200 mA."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-protection/media/inrush-normal-15uf.png",
+              "alt": "PSpice current traces showing a brief startup pulse with the normal 15 µF capacitive load",
+              "caption": "15 µF inrush simulation",
+              "fit": "contain",
+              "zoom": true
+            },
+            {
+              "type": "text",
+              "body": "I also used a 200 µF load to compare startup with and without the gate RC network. In the earlier PSpice comparison, the unrestricted startup produced a short spike of about 40 A. The gate RC network brought the peak to about 4 A."
+            },
+            {
+              "type": "pair",
+              "figures": [
+                {
+                  "src": "projects/power-protection/media/inrush-baseline.png",
+                  "alt": "Enlarged PSpice startup waveform showing a current spike near 40 A at approximately 16 ms",
+                  "caption": "Without inrush limiting · 200 µF load · ~40 A peak.",
+                  "crop": { "x": 132, "y": 222, "width": 1148, "height": 1048, "imageWidth": 2808, "imageHeight": 1282 },
+                  "zoom": true
+                },
+                {
+                  "src": "projects/power-protection/media/inrush-controlled.png",
+                  "caption": "With the gate RC network · 200 µF load · ~4 A peak.",
+                  "crop": { "x": 151, "y": 222, "width": 1148, "height": 1048, "imageWidth": 1466, "imageHeight": 1272 },
+                  "zoom": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bench",
+          "label": "Bench testing",
+          "title": "Bench Testing",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "During VCU bring-up, we measured a peak startup current of 4.23 A with approximately 150 µF of load capacitance."
+            },
+            {
+              "type": "figure",
+              "src": "projects/power-protection/media/scope-capture.jpg",
+              "alt": "Yokogawa oscilloscope screen showing the startup waveform",
+              "fit": "contain",
+              "zoom": true
+            }
+          ]
+        },
+        {
+          "id": "vehicle-inrush",
+          "label": "Vehicle inrush",
+          "title": "Vehicle Inrush Analysis",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "To estimate the vehicle's total startup current, I collected the input capacitance of the boards connected to the 12 V. By adding together all of their inrush peaks I got a total inrush of 2.5 A, equivalent to 30 W of peak startup power."
+            },
+            {
+              "type": "diagram",
+              "name": "inrush",
+              "inrush": {
+                "railVolts": 12,
+                "boards": [
+                  { "name": "Pedals", "capacitance": "15 µF", "peakMilliamps": 200 },
+                  { "name": "Dashboard", "capacitance": "30 µF", "peakMilliamps": 300 },
+                  { "name": "MIKA", "capacitance": "47 + 15 µF", "peakMilliamps": 800 },
+                  { "name": "VCU", "capacitance": "35 µF", "peakMilliamps": 500 },
+                  { "name": "MPPT", "capacitance": "35 µF", "peakMilliamps": 500 },
+                  { "name": "BPS", "capacitance": "15 µF", "peakMilliamps": 200 }
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "body": "Compared to last season's reported startup power of 200–250 W, the new design is projected to reduce peak startup power by 85–88% and full-system testing will be performed once all boards are integrated into the vehicle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sensor-autonomy",
+      "group": "nrg",
+      "category": "professional",
+      "title": "Dynamic Sensor Integration Platform",
+      "blurb": "Enabling robots to automatically recognize and locate newly connected sensors.",
+      "status": "CUI",
+      "year": "2026",
+      "summary": "Enabling robots to automatically recognize and locate newly connected sensors."
+    },
+    {
+      "slug": "ece319h-game",
+      "group": "class",
+      "category": "professional",
+      "title": "Space Pokémon Console",
+      "blurb": "A Pokémon-inspired game set in space using the MSPM0G3507 microcontroller.",
+      "status": "Playable",
+      "year": "2026",
+      "tags": [
+        "KiCad",
+        "MSPM0",
+        "C++",
+        "Embedded",
+        "Game"
+      ],
+      "github": "",
+      "summary": "For our final project in ECE 319H (Embedded Systems Honors), my partner and I developed a Pokémon-inspired game set in space using the MSPM0G3507 microcontroller. We designed our own characters, environments, battle mechanics, and graphics while working within the hardware and memory limitations of our embedded system.",
+      "specs": [
+        [
+          "MCU",
+          "MSPM0G3507 ARM Cortex-M0+"
+        ],
+        [
+          "Display",
+          "128 × 160 ST7735 LCD"
+        ],
+        [
+          "Audio",
+          "5-bit DAC and speaker"
+        ],
+        [
+          "Input",
+          "4 push buttons and a slide potentiometer"
+        ]
+      ],
+      "game": "games/319h/index.html",
+      "models": [
+        {
+          "name": "Game board",
+          "path": "projects/ece319h-game/cad/game-board-hd.glb"
+        }
+      ],
+      "story": [
+        {
+          "id": "gameplay",
+          "label": "Gameplay",
+          "title": "Gameplay and Rules",
+          "blocks": [
+            {
+              "type": "text",
+              "body": "Explore an alien planet with your starter Pokémon, encountering and taming new creatures along the way. During battle, you gain five attack points each turn and can choose between a standard attack that costs four points and deals two damage, or an alternating special attack that costs six points to deal four damage or seven points to deal eight damage. Manage your attack points, capture stronger Pokémon, and build your team to take on the final boss."
+            },
+            {
+              "type": "project-media",
+              "name": "game",
+              "title": "Playable Video Game"
+            },
+            {
+              "type": "project-media",
+              "name": "video",
+              "id": "video",
+              "title": "Gameplay Demonstration Video"
+            }
+          ]
+        },
+        {
+          "id": "hardware-software",
+          "label": "Design",
+          "title": "Hardware and Software Design",
+          "blocks": [
+            {
+              "type": "text",
+              "title": "Hardware Overview",
+              "body": "The game runs on an MSPM0G3507 ARM Cortex-M0+ microcontroller connected to a 128 × 160 ST7735 LCD, four push buttons, a slide potentiometer, and a 5-bit digital-to-analog converter (DAC) connected to a speaker.\n\nThe push buttons control player movement and menu navigation, while the slide potentiometer is sampled through the microcontroller's ADC to select attacks during battles. The LCD module also includes an SD card reader for storing additional game assets."
+            },
+            {
+              "type": "figure",
+              "title": "Hardware Schematic",
+              "src": "projects/ece319h-game/media/schematic.svg",
+              "alt": "KiCad schematic for the Space Pokémon Console",
+              "fit": "contain",
+              "light": true,
+              "zoom": true
+            },
+            {
+              "type": "text",
+              "title": "Software Architecture",
+              "body": "The game uses three interrupt service routines to manage different operations:",
+              "points": [
+                "**GPIO Interrupt:** Handles button inputs and player interactions.",
+                "**SysTick Interrupt:** Handles player movement, animation updates, and ADC sampling.",
+                "**Timer Interrupt:** Controls audio playback through the DAC and runs at the highest interrupt priority to maintain consistent audio timing."
+              ]
+            },
+            {
+              "type": "text",
+              "body": "The main program manages collision detection, game states, enemy encounters, and transitions between exploration and combat."
+            },
+            {
+              "type": "text",
+              "title": "Graphics and Memory Management",
+              "body": "The limited memory and display update speeds were some of our biggest constraints. Whenever a sprite moved, the background behind its previous position had to be restored before drawing the sprite at its new location.\n\nAlthough the LCD module included an SD card reader, we primarily used it for music and did not have enough time to implement an efficient graphical asset-loading system.\n\nIf I were to revisit this project, I would store the different environments on the SD card and implement a caching system that keeps only the active map and frequently used sprites readily accessible. As the player moves between areas, the system would replace the current background with the next one. This would allow for larger maps and more pokemon while having to deal with the MSPM0G3507’s very limited memory."
+            }
+          ]
+        }
+      ],
+      "media": [],
+      "thumb": "projects/ece319h-game/media/thumb.webp",
+      "video": {
+        "youtube": "2-qhBU9jKmY",
+        "title": "Space Pokémon Console gameplay on the real board",
+        "photo": {
+          "src": "projects/ece319h-game/media/board-running.webp",
+          "alt": "The assembled Space Pokémon Console running the game on its ST7735 LCD"
+        }
+      }
+    },
+    {
+      "slug": "fish-tank",
+      "category": "personal",
+      "title": "Aquarium Build",
+      "blurb": "A 5-gallon planted cube aquarium with driftwood and cherry shrimp.",
+      "status": "Planning",
+      "tags": [
+        "Aquascaping"
+      ],
+      "thumb": "projects/fish-tank/media/planted-layout.webp",
+      "summary": "I'm planning a 5-gallon cube aquarium. I really want a nice dense plant carpet, driftwood, and a mix of green and red vegetation. The tank will probably have around 3–5 cherry shrimp, since I love fish tanks but until I stop moving as much I don’t want to have a massive tank to deal with.",
+      "story": [
+        {
+          "id": "planned-plants",
+          "label": "Planting",
+          "short": "Planned Plants",
+          "title": "Planned Plants",
+          "blocks": [
+            {
+              "type": "text",
+              "points": [
+                "**Monte Carlo** – Dense foreground carpet.",
+                "**Dwarf Hairgrass** – Grass-like foreground accents.",
+                "**Christmas Moss** – Growth along driftwood and shelter for shrimp.",
+                "**Anubias Nana Petite** – Small, broad-leaved plants attached to rocks or driftwood.",
+                "**Bucephalandra** – Slow-growing plants with textured, colorful leaves.",
+                "**Rotala Rotundifolia H'ra** – Red and orange background vegetation.",
+                "**Water Wisteria** – Taller, leafy background vegetation.",
+                "**Amazon Frogbit** – Floating plants for partial surface coverage."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration",
+          "label": "Design references",
+          "short": "Inspiration",
+          "title": "Aquascape Inspiration",
+          "blocks": [
+            {
+              "type": "figure",
+              "src": "projects/fish-tank/media/planted-layout.webp",
+              "alt": "Wide aquarium with dense green plants and an open foreground",
+              "fit": "contain",
+              "zoom": true,
+              "ratio": "2 / 1"
+            },
+            {
+              "type": "pair",
+              "figures": [
+                {
+                  "type": "figure",
+                  "src": "projects/fish-tank/media/compact-aquascape.webp",
+                  "alt": "Small planted aquarium lit from above",
+                  "fit": "contain",
+                  "zoom": true
+                },
+                {
+                  "type": "figure",
+                  "src": "projects/fish-tank/media/emergent-plants.webp",
+                  "alt": "Aquarium with plants growing above the waterline",
+                  "fit": "contain",
+                  "zoom": true
+                }
+              ]
+            },
+            {
+              "type": "figure",
+              "src": "projects/fish-tank/media/color-and-light.webp",
+              "alt": "Aquarium with red and green plants under an overhead light",
+              "fit": "contain",
+              "zoom": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mars-wind-display",
+      "category": "personal",
+      "title": "Mars Weather Display",
+      "blurb": "A desktop display that visualizes Martian weather through an animated pixel art landscape.",
+      "status": "Planning",
+      "tags": [
+        "ESP32-S3 firmware",
+        "PCB design",
+        "Display graphics"
+      ],
+      "thumb": "projects/mars-wind-display/media/installation-3.jpg",
+      "summary": "I'm planning to build a small desktop display that visualizes weather conditions on Mars through an animated pixel art landscape. The display will use Martian weather data to animate grass and plants based on wind speed and direction, along with dust effects during stronger winds. The lighting of the landscape will also change throughout the day based on local Martian time.",
+      "story": [
+        {
+          "id": "planned-features",
+          "label": "Features",
+          "short": "Features",
+          "title": "Planned Features",
+          "blocks": [
+            {
+              "type": "text",
+              "points": [
+                "Animated pixel art landscape driven by Martian weather data.",
+                "Plant movement based on wind speed and direction.",
+                "Dust storm effects during high winds.",
+                "Day and night cycles synchronized with Martian time.",
+                "Temperature, wind speed, and Martian time displayed on screen.",
+                "Automatic weather data retrieval over Wi-Fi."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "planned-hardware",
+          "label": "Hardware",
+          "short": "Hardware",
+          "title": "Planned Hardware",
+          "blocks": [
+            {
+              "type": "text",
+              "points": [
+                "ESP32-S3 microcontroller",
+                "4–5 inch color LCD",
+                "Rechargeable battery",
+                "USB-C charging circuit",
+                "Custom PCB and enclosure"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inspiration",
+          "label": "Art reference",
+          "short": "Inspiration",
+          "title": "Inspiration",
+          "blocks": [
+            {
+              "type": "text",
+              "id": "mars-inspiration-copy",
+              "body": "I got the idea from David Bowen’s installation at Science Gallery Melbourne, where dried grass sways to wind readings from NASA’s Perseverance rover."
+            },
+            {
+              "type": "figure",
+              "src": "projects/mars-wind-display/media/installation-3.jpg",
+              "alt": "Dried grass stalks mounted to individual tilting mechanisms in a gallery",
+              "fit": "contain",
+              "zoom": true,
+              "ratio": "3 / 2"
+            },
+            {
+              "type": "pair",
+              "figures": [
+                {
+                  "type": "figure",
+                  "src": "projects/mars-wind-display/media/installation-1.jpg",
+                  "alt": "Wide view of the grass installation on a gallery platform",
+                  "fit": "contain",
+                  "zoom": true,
+                  "ratio": "3 / 2"
+                },
+                {
+                  "type": "figure",
+                  "src": "projects/mars-wind-display/media/installation-2.jpg",
+                  "alt": "Close view of the grass stalks and mechanisms near the gallery floor",
+                  "fit": "contain",
+                  "zoom": true,
+                  "ratio": "3 / 2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
